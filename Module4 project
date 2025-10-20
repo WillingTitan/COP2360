@@ -1,0 +1,39 @@
+using System;
+
+namespace NumberDivision
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            int num1, num2, result;
+
+            try
+            { Console.Write("Enter your first number: ");
+                num1 = Convert.ToInt32(Console.ReadLine());
+
+                Console.Write("Enter Your Second Number: ");
+                num2 = Convert.ToInt32(Console.ReadLine());
+
+                result = Divide(num1, num2);
+
+                Console.WriteLine($"The result of {num1} / {num2} is {result}");
+            }
+            catch (FormatException)
+            {
+                Console.WriteLine("Error: Invalid input format. Please enter a valid Integer.");
+            }
+
+            catch (DivideByZeroException)
+            {
+                Console.WriteLine("Error: Cannot divide by zero.");
+            }
+        }
+    
+
+    static int Divide(int a, int b)
+        {
+            return a / b;
+        }
+    }
+}
